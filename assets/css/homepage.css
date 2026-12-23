@@ -1,0 +1,192 @@
+/* The existing font stylesheet supplies Crimson Pro (or the configured alternative). */
+:root {
+  --ink: #043361;
+  --link: #246395;
+  --text: #404040;
+  --journal: #243f57;
+  --byline: #495963;
+  --muted: #596979;
+  --line: #e4e9ec;
+  --background: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  body.auto-dark {
+    color-scheme: dark;
+    --ink: #deedff;
+    --link: #93caff;
+    --text: #e5e9ef;
+    --journal: #d7e4f0;
+    --byline: #c4cfda;
+    --muted: #acbbcd;
+    --line: #344356;
+    --background: #141c25;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--text);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2 {
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -.018em;
+  line-height: 1.15;
+}
+a {
+  color: var(--link);
+  text-decoration: none;
+  text-underline-offset: .18em;
+}
+a:hover, a:focus-visible { text-decoration: underline; }
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 68px 24px 48px;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  column-gap: 76px;
+  align-items: start;
+}
+
+/* Profile */
+.profile { text-align: center; line-height: 1.4; }
+.portrait {
+  display: block;
+  width: 204px;
+  height: 204px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: auto;
+}
+h1 { margin: 21px 0 12px; font-size: 1.9375rem; }
+.profile p a { color: inherit; }
+.email {
+  margin-top: 7px;
+  font-size: 1rem;
+  color: var(--byline);
+  overflow-wrap: anywhere;
+}
+.profile-links {
+  margin-top: 18px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.profile-links a { display: inline-block; padding: 4px 0; }
+.profile-links a + a::before {
+  content: "·";
+  display: inline-block;
+  margin: 0 .58em 0 .35em;
+  color: var(--muted);
+}
+
+/* Introduction and research */
+.about, .abstract { text-align: left; text-wrap: pretty; }
+.about p + p { margin-top: 12px; }
+.about .phrase { white-space: nowrap; }
+h2 { font-size: 1.75rem; margin: 34px 0 3px; }
+.paper {
+  position: relative;
+  padding: 15px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.citation { padding-right: 106px; }
+.paper h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.26;
+  letter-spacing: -.007em;
+}
+.venue {
+  margin-top: 3px;
+  color: var(--journal);
+  font-size: 1.15625rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.byline, .note {
+  color: var(--byline);
+  margin-top: 3px;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+.byline a { color: inherit; }
+.byline a:hover { color: var(--link); }
+
+/* The summary sits beside the title. An expanded abstract gets the entire row. */
+summary {
+  position: absolute;
+  top: 9px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before {
+  content: "";
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent currentColor;
+}
+details[open] summary::before { transform: rotate(90deg); }
+summary:hover, details[open] summary { color: var(--link); }
+.screen-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.abstract { margin: 14px 0 3px; font-size: 1.0625rem; line-height: 1.53; }
+footer { margin-top: 40px; font-size: .8125rem; color: var(--muted); }
+footer a { color: inherit; }
+
+@media (max-width: 980px) {
+  .page { padding: 44px 24px; grid-template-columns: 240px minmax(0, 1fr); column-gap: 36px; }
+  .portrait { width: 170px; height: 170px; }
+  h1 { font-size: 1.75rem; }
+  .profile-links { font-size: 1rem; }
+  .citation { padding-right: 0; }
+  summary { position: static; width: max-content; min-height: 36px; margin-top: 2px; }
+  .paper { padding-bottom: 8px; }
+}
+@media (max-width: 760px) {
+  .page { display: block; max-width: 640px; padding: 24px 21px 32px; }
+  .profile { margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .portrait { width: 110px; height: 110px; }
+  h1 { margin: 12px 0 8px; font-size: 1.8125rem; }
+  .profile p:not(.email) { font-size: 1.0625rem; line-height: 1.3; }
+  .email { margin-top: 3px; }
+  .profile-links { margin-top: 8px; font-size: 1.0625rem; }
+  .about { font-size: 1.0625rem; line-height: 1.43; }
+  h2 { margin-top: 29px; font-size: 1.625rem; }
+  .paper { padding-top: 13px; }
+  .paper h3 { font-size: 1.1875rem; }
+  .venue { font-size: 1.125rem; }
+  .venue, .note { text-wrap: balance; }
+  .byline, .note { font-size: 1rem; }
+  .abstract { margin: 5px 0 11px; }
+  footer { margin-top: 28px; }
+}
+@media (max-width: 290px) {
+  .about .phrase { white-space: normal; }
+}
