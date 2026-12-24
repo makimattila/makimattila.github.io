@@ -1,4 +1,11 @@
-
+- slug: coasian-delegation
+  title: "Coasian Delegation"
+  url: "https://arxiv.org/pdf/2612.37876"
+  coauthors:
+    - { name: "Ryo Shirakawa", url: "https://sites.google.com/view/ryoshirakawa" }
+  badges: []
+  abstract: >
+    We study repeated delegation to an agent who privately observes a persistent type and prefers higher actions than the principal. The principal chooses which actions to allow in each period but cannot commit to future delegation rules. The agent may therefore conceal information to preserve her discretion. We show that, when players are sufficiently patient, delegation in a natural class of Markov equilibria takes the form of bottom skimming. A large interval of the highest types pool at a cap, and over time, small groups separate from the bottom of this pool by choosing actions below the cap, after which the principal takes control of their decisions. The principal trades off faster learning through skimming against tighter control. We show that she resolves this trade-off by granting less discretion than she would under commitment. The inability to commit thus harms not only the principal but also almost every type of agent.
 
 - slug: pig-in-a-poke
   title: "Pig in a Poke"
